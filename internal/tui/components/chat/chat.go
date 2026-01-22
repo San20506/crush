@@ -15,7 +15,7 @@ import (
 	"github.com/charmbracelet/crush/internal/pubsub"
 	"github.com/charmbracelet/crush/internal/session"
 	"github.com/charmbracelet/crush/internal/tui/components/chat/messages"
-	"github.com/charmbracelet/crush/internal/tui/components/core/layout"
+	"github.com/charmbracelet/crush/internal/tui/components/core"
 	"github.com/charmbracelet/crush/internal/tui/exp/list"
 	"github.com/charmbracelet/crush/internal/tui/styles"
 	"github.com/charmbracelet/crush/internal/tui/util"
@@ -44,9 +44,9 @@ const (
 // with support for real-time updates and session management.
 type MessageListCmp interface {
 	util.Model
-	layout.Sizeable
-	layout.Focusable
-	layout.Help
+	core.Sizeable
+	core.Focusable
+	core.Help
 
 	SetSession(session.Session) tea.Cmd
 	GoToBottom() tea.Cmd

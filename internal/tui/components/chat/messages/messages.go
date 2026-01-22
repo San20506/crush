@@ -20,7 +20,6 @@ import (
 	"github.com/charmbracelet/crush/internal/message"
 	"github.com/charmbracelet/crush/internal/tui/components/anim"
 	"github.com/charmbracelet/crush/internal/tui/components/core"
-	"github.com/charmbracelet/crush/internal/tui/components/core/layout"
 	"github.com/charmbracelet/crush/internal/tui/exp/list"
 	"github.com/charmbracelet/crush/internal/tui/styles"
 	"github.com/charmbracelet/crush/internal/tui/util"
@@ -36,8 +35,8 @@ var ClearSelectionKey = key.NewBinding(key.WithKeys("esc", "alt+esc"), key.WithH
 // It combines standard UI model interfaces with message-specific functionality.
 type MessageCmp interface {
 	util.Model                      // Basic Bubble util.Model interface
-	layout.Sizeable                 // Width/height management
-	layout.Focusable                // Focus state management
+	core.Sizeable                   // Width/height management
+	core.Focusable                  // Focus state management
 	GetMessage() message.Message    // Access to underlying message data
 	SetMessage(msg message.Message) // Update the message content
 	Spinning() bool                 // Animation state for loading messages
@@ -391,7 +390,7 @@ func (m *messageCmp) Spinning() bool {
 
 type AssistantSection interface {
 	list.Item
-	layout.Sizeable
+	core.Sizeable
 }
 type assistantSectionModel struct {
 	width               int

@@ -20,7 +20,6 @@ import (
 	"github.com/charmbracelet/crush/internal/session"
 	"github.com/charmbracelet/crush/internal/tui/components/chat"
 	"github.com/charmbracelet/crush/internal/tui/components/core"
-	"github.com/charmbracelet/crush/internal/tui/components/core/layout"
 	"github.com/charmbracelet/crush/internal/tui/components/files"
 	"github.com/charmbracelet/crush/internal/tui/components/logo"
 	lspcomponent "github.com/charmbracelet/crush/internal/tui/components/lsp"
@@ -59,7 +58,7 @@ type SessionFilesMsg struct {
 
 type Sidebar interface {
 	util.Model
-	layout.Sizeable
+	core.Sizeable
 	SetSession(session session.Session) tea.Cmd
 	SetCompactMode(bool)
 }

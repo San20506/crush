@@ -18,7 +18,7 @@ import (
 	"github.com/charmbracelet/crush/internal/message"
 	"github.com/charmbracelet/crush/internal/permission"
 	"github.com/charmbracelet/crush/internal/tui/components/anim"
-	"github.com/charmbracelet/crush/internal/tui/components/core/layout"
+	"github.com/charmbracelet/crush/internal/tui/components/core"
 	"github.com/charmbracelet/crush/internal/tui/styles"
 	"github.com/charmbracelet/crush/internal/tui/util"
 	"github.com/charmbracelet/x/ansi"
@@ -28,8 +28,8 @@ import (
 // It manages the display of tool execution including pending states, results, and errors.
 type ToolCallCmp interface {
 	util.Model                         // Basic Bubble util.Model interface
-	layout.Sizeable                    // Width/height management
-	layout.Focusable                   // Focus state management
+	core.Sizeable                      // Width/height management
+	core.Focusable                     // Focus state management
 	GetToolCall() message.ToolCall     // Access to tool call data
 	GetToolResult() message.ToolResult // Access to tool result data
 	SetToolResult(message.ToolResult)  // Update tool result

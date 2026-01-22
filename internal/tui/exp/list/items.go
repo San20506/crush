@@ -6,7 +6,6 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/crush/internal/tui/components/core"
-	"github.com/charmbracelet/crush/internal/tui/components/core/layout"
 	"github.com/charmbracelet/crush/internal/tui/styles"
 	"github.com/charmbracelet/crush/internal/tui/util"
 	"github.com/charmbracelet/x/ansi"
@@ -20,8 +19,8 @@ type Indexable interface {
 
 type CompletionItem[T any] interface {
 	FilterableItem
-	layout.Focusable
-	layout.Sizeable
+	core.Focusable
+	core.Sizeable
 	HasMatchIndexes
 	Value() T
 	Text() string
@@ -320,7 +319,7 @@ func (c *completionItemCmp[T]) Text() string {
 
 type ItemSection interface {
 	Item
-	layout.Sizeable
+	core.Sizeable
 	Indexable
 	SetInfo(info string)
 	Title() string

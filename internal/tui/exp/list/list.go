@@ -8,7 +8,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/crush/internal/tui/components/anim"
-	"github.com/charmbracelet/crush/internal/tui/components/core/layout"
+	"github.com/charmbracelet/crush/internal/tui/components/core"
 	"github.com/charmbracelet/crush/internal/tui/styles"
 	"github.com/charmbracelet/crush/internal/tui/util"
 	uv "github.com/charmbracelet/ultraviolet"
@@ -38,7 +38,7 @@ func getSpecialCharsMap() map[string]struct{} {
 
 type Item interface {
 	util.Model
-	layout.Sizeable
+	core.Sizeable
 	ID() string
 }
 
@@ -49,8 +49,8 @@ type HasAnim interface {
 
 type List[T Item] interface {
 	util.Model
-	layout.Sizeable
-	layout.Focusable
+	core.Sizeable
+	core.Focusable
 
 	MoveUp(int) tea.Cmd
 	MoveDown(int) tea.Cmd
@@ -866,7 +866,7 @@ func (l *list[T]) firstSelectableItemAbove(inx int) int {
 		}
 
 		item := l.items[i]
-		if _, ok := any(item).(layout.Focusable); ok {
+		if _, ok := any(item).(core.Focusable); ok {
 			return i
 		}
 		unfocusableCount++
@@ -886,7 +886,7 @@ func (l *list[T]) firstSelectableItemBelow(inx int) int {
 		}
 
 		item := l.items[i]
-		if _, ok := any(item).(layout.Focusable); ok {
+		if _, ok := any(item).(core.Focusable); ok {
 			return i
 		}
 		unfocusableCount++
@@ -907,7 +907,7 @@ func (l *list[T]) focusSelectedItem() tea.Cmd {
 	// Blur the previously selected item if it's different
 	if l.prevSelectedItemIdx >= 0 && l.prevSelectedItemIdx != l.selectedItemIdx && l.prevSelectedItemIdx < len(l.items) {
 		prevItem := l.items[l.prevSelectedItemIdx]
-		if f, ok := any(prevItem).(layout.Focusable); ok && f.IsFocused() {
+		if f, ok := any(prevItem).(core.Focusable); ok && f.IsFocused() {
 			cmds = append(cmds, f.Blur())
 			// Mark cache as needing update, but don't delete yet
 			// This allows the render to potentially reuse it
@@ -918,7 +918,7 @@ func (l *list[T]) focusSelectedItem() tea.Cmd {
 	// Focus the currently selected item
 	if l.selectedItemIdx >= 0 && l.selectedItemIdx < len(l.items) {
 		item := l.items[l.selectedItemIdx]
-		if f, ok := any(item).(layout.Focusable); ok && !f.IsFocused() {
+		if f, ok := any(item).(core.Focusable); ok && !f.IsFocused() {
 			cmds = append(cmds, f.Focus())
 			// Mark for re-render
 			delete(l.renderedItems, item.ID())
@@ -937,7 +937,7 @@ func (l *list[T]) blurSelectedItem() tea.Cmd {
 	// Blur the currently selected item
 	if l.selectedItemIdx >= 0 && l.selectedItemIdx < len(l.items) {
 		item := l.items[l.selectedItemIdx]
-		if f, ok := any(item).(layout.Focusable); ok && f.IsFocused() {
+		if f, ok := any(item).(core.Focusable); ok && f.IsFocused() {
 			delete(l.renderedItems, item.ID())
 			return f.Blur()
 		}

@@ -24,7 +24,6 @@ import (
 	"github.com/charmbracelet/crush/internal/tui/components/chat/splash"
 	"github.com/charmbracelet/crush/internal/tui/components/completions"
 	"github.com/charmbracelet/crush/internal/tui/components/core"
-	"github.com/charmbracelet/crush/internal/tui/components/core/layout"
 	"github.com/charmbracelet/crush/internal/tui/components/core/status"
 	"github.com/charmbracelet/crush/internal/tui/components/dialogs"
 	"github.com/charmbracelet/crush/internal/tui/components/dialogs/commands"
@@ -578,7 +577,7 @@ func (a *appModel) moveToPage(pageID page.PageID) tea.Cmd {
 	}
 	a.previousPage = a.currentPage
 	a.currentPage = pageID
-	if sizable, ok := a.pages[a.currentPage].(layout.Sizeable); ok {
+	if sizable, ok := a.pages[a.currentPage].(core.Sizeable); ok {
 		cmd := sizable.SetSize(a.width, a.height)
 		cmds = append(cmds, cmd)
 	}
