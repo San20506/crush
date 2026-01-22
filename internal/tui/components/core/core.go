@@ -6,6 +6,7 @@ import (
 
 	"charm.land/bubbles/v2/help"
 	"charm.land/bubbles/v2/key"
+	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 	"github.com/alecthomas/chroma/v2"
 	"github.com/charmbracelet/crush/internal/tui/exp/diffview"
@@ -204,4 +205,23 @@ func DiffFormatter() *diffview.DiffView {
 	style := chroma.MustNewStyle("crush", styles.GetChromaTheme())
 	diff := formatDiff.ChromaStyle(style).Style(t.S().Diff).TabWidth(4)
 	return diff
+}
+
+type Focusable interface {
+	Focus() tea.Cmd
+	Blur() tea.Cmd
+	IsFocused() bool
+}
+
+type Sizeable interface {
+	SetSize(width, height int) tea.Cmd
+	GetSize() (int, int)
+}
+
+type Help interface {
+	Bindings() []key.Binding
+}
+
+type Positional interface {
+	SetPosition(x, y int) tea.Cmd
 }

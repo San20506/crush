@@ -2,7 +2,7 @@ package list
 
 import (
 	tea "charm.land/bubbletea/v2"
-	"github.com/charmbracelet/crush/internal/tui/components/core/layout"
+	"github.com/charmbracelet/crush/internal/tui/components/core"
 	"github.com/charmbracelet/crush/internal/tui/util"
 )
 
@@ -12,7 +12,7 @@ type Group[T Item] struct {
 }
 type GroupedList[T Item] interface {
 	util.Model
-	layout.Sizeable
+	core.Sizeable
 	Items() []Item
 	Groups() []Group[T]
 	SetGroups([]Group[T]) tea.Cmd

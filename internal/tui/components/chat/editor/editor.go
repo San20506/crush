@@ -23,7 +23,7 @@ import (
 	"github.com/charmbracelet/crush/internal/session"
 	"github.com/charmbracelet/crush/internal/tui/components/chat"
 	"github.com/charmbracelet/crush/internal/tui/components/completions"
-	"github.com/charmbracelet/crush/internal/tui/components/core/layout"
+	"github.com/charmbracelet/crush/internal/tui/components/core"
 	"github.com/charmbracelet/crush/internal/tui/components/dialogs"
 	"github.com/charmbracelet/crush/internal/tui/components/dialogs/commands"
 	"github.com/charmbracelet/crush/internal/tui/components/dialogs/filepicker"
@@ -44,10 +44,10 @@ const pasteLinesThreshold = 10
 
 type Editor interface {
 	util.Model
-	layout.Sizeable
-	layout.Focusable
-	layout.Help
-	layout.Positional
+	core.Sizeable
+	core.Focusable
+	core.Help
+	core.Positional
 
 	SetSession(session session.Session) tea.Cmd
 	IsCompletionsOpen() bool

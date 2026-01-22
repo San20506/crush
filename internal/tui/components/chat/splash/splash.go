@@ -16,7 +16,6 @@ import (
 	"github.com/charmbracelet/crush/internal/home"
 	"github.com/charmbracelet/crush/internal/tui/components/chat"
 	"github.com/charmbracelet/crush/internal/tui/components/core"
-	"github.com/charmbracelet/crush/internal/tui/components/core/layout"
 	"github.com/charmbracelet/crush/internal/tui/components/dialogs/copilot"
 	"github.com/charmbracelet/crush/internal/tui/components/dialogs/hyper"
 	"github.com/charmbracelet/crush/internal/tui/components/dialogs/models"
@@ -31,8 +30,8 @@ import (
 
 type Splash interface {
 	util.Model
-	layout.Sizeable
-	layout.Help
+	core.Sizeable
+	core.Help
 	Cursor() *tea.Cursor
 	// SetOnboarding controls whether the splash shows model selection UI
 	SetOnboarding(bool)

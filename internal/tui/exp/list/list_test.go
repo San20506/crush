@@ -7,7 +7,7 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/crush/internal/tui/components/core/layout"
+	"github.com/charmbracelet/crush/internal/tui/components/core"
 	"github.com/charmbracelet/crush/internal/tui/util"
 	"github.com/charmbracelet/x/exp/golden"
 	"github.com/google/uuid"
@@ -567,7 +567,7 @@ func TestListMovement(t *testing.T) {
 
 type SelectableItem interface {
 	Item
-	layout.Focusable
+	core.Focusable
 }
 
 type simpleItem struct {
